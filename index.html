@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formation IA Avancée — Exercices Interactifs</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{--m1:#2d9b6f;--m2:#3a8fc4;--m3:#7b5ea7;--m4:#e05c3a;--m5:#2c4a8c;--bg:#f5f6f8;--card:#fff;--text:#1a1a2e;--muted:#6b7280;--border:#e5e7eb;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+/* Header */
+header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.hi{max-width:1200px;margin:auto;padding:13px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800}.logo span{color:#34d399}
+.hstats{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.sp{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:3px 11px;font-size:.76rem;font-weight:600;color:#cbd5e1}
+.sp strong{color:#34d399}
+.pbw{background:rgba(255,255,255,.08);height:3px}
+.pb{height:3px;background:linear-gradient(90deg,#34d399,#60a5fa);width:0%;transition:width .4s}
+/* Nav */
+nav{background:#1e293b;border-bottom:1px solid rgba(255,255,255,.06)}
+.ni{max-width:1200px;margin:auto;display:flex;gap:1px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.ni::-webkit-scrollbar{display:none}
+.nt{padding:10px 16px;font-size:.8rem;font-weight:600;color:#94a3b8;border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.nt:hover{color:#e2e8f0}
+.nt.active{color:#fff;border-bottom-color:var(--ac,#34d399)}
+.nt .badge{background:var(--ac,#34d399);color:#fff;border-radius:10px;padding:1px 6px;font-size:.68rem}
+/* Main */
+main{max-width:1200px;margin:0 auto;padding:26px 18px}
+/* Module header */
+.mhdr{background:var(--card);border-radius:var(--r);padding:22px 26px;margin-bottom:22px;border-left:5px solid var(--ac);box-shadow:0 1px 8px rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.mbadge{background:var(--ac);color:#fff;font-size:1.2rem;font-weight:900;border-radius:9px;padding:9px 14px;flex-shrink:0}
+.minfo h2{font-size:1.35rem;font-weight:800;margin-bottom:5px}
+.minfo p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.mmeta{display:flex;gap:9px;margin-top:9px;flex-wrap:wrap}
+.mchip{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:.76rem;color:var(--muted);font-weight:500}
+/* Exercise card */
+.egrid{display:grid;gap:18px}
+.ecard{background:var(--card);border-radius:var(--r);box-shadow:0 1px 8px rgba(0,0,0,.06);overflow:hidden;border:1px solid var(--border)}
+.chdr{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 65%,#000));color:#fff;padding:16px 20px;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.cnum{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.3);border-radius:6px;padding:4px 10px;font-size:.75rem;font-weight:700;flex-shrink:0}
+.ctw{flex:1}
+.ctitle{font-size:1.1rem;font-weight:800;line-height:1.2;margin-bottom:7px}
+.ctags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:rgba(255,255,255,.18);border-radius:20px;padding:2px 9px;font-size:.7rem;font-weight:600}
+.ctime{font-size:.86rem;font-weight:700;background:rgba(0,0,0,.2);border-radius:6px;padding:4px 11px;flex-shrink:0;align-self:flex-start}
+/* Progress bar in card */
+.cprog{padding:10px 20px;background:#fafbfc;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.cprog-bar{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.cprog-fill{height:5px;border-radius:3px;transition:width .4s}
+.cprog-txt{font-size:.75rem;color:var(--muted);white-space:nowrap}
+/* Tabs inside card */
+.etabs{display:flex;border-bottom:1px solid var(--border);background:#fafbfc;padding:0 20px}
+.etab{padding:9px 16px;font-size:.8rem;font-weight:600;color:var(--muted);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+.etab:hover{color:var(--text)}
+.etab.active{color:var(--ac);border-bottom-color:var(--ac)}
+.etab-c{display:none;padding:20px}
+.etab-c.active{display:block}
+/* Présentation */
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:660px){.tcol{grid-template-columns:1fr}}
+.sbox{border-radius:9px;padding:14px 16px}
+.sbox.scen{background:#fef9ec;border:1px solid #fde68a}
+.sbox.obj{background:#f0fdf4;border:1px solid #bbf7d0}
+.blbl{font-size:.68rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.scen .blbl{color:#92400e}
+.obj .blbl{color:#065f46}
+.scen p{font-size:.86rem;line-height:1.6;color:#78350f;font-style:italic}
+.obj p{font-size:.86rem;line-height:1.6;color:#047857}
+.tpills{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.tpill{background:#fff;border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-size:.74rem;font-weight:700;font-family:monospace}
+.stitle{font-size:.68rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;margin-top:18px;display:flex;align-items:center;gap:7px}
+.stitle::after{content:'';flex:1;height:1px;background:var(--border)}
+.titem{display:flex;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:7px;border:1px solid var(--border);cursor:pointer;transition:all .15s;background:#fff;align-items:flex-start}
+.titem:hover{border-color:var(--ac)}
+.titem.done{background:#f0fdf4;border-color:#86efac}
+.titem.done .ttxt{text-decoration:line-through;color:var(--muted)}
+.tnum{width:20px;height:20px;border-radius:50%;background:var(--ac);color:#fff;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tcheck{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.65rem;transition:all .15s}
+.titem.done .tcheck{background:#22c55e;border-color:#22c55e;color:#fff}
+.ttxt{font-size:.86rem;line-height:1.5;flex:1}
+.cftr{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:16px;border-top:1px solid var(--border);margin-top:4px}
+@media(max-width:560px){.cftr{grid-template-columns:1fr}}
+.dlist{list-style:none}
+.dlist li{display:flex;align-items:flex-start;gap:7px;padding:6px 0;font-size:.84rem;border-bottom:1px solid var(--border)}
+.dlist li:last-child{border:none}
+.dlist li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ac);flex-shrink:0;margin-top:5px}
+.ddots{display:flex;gap:5px;margin-bottom:5px}
+.ddot{width:11px;height:11px;border-radius:50%;background:var(--border)}
+.ddot.on{background:var(--ac)}
+.dtxt{font-weight:700;font-size:.88rem}
+/* Timer */
+.timerw{display:flex;align-items:center;gap:9px;padding:10px 14px;background:var(--bg);border-radius:8px;border:1px solid var(--border);margin-top:10px}
+.timerd{font-family:monospace;font-size:1.15rem;font-weight:800;min-width:60px}
+.timerd.run{color:var(--ac)}
+.timerd.over{color:#ef4444}
+.tbtn{border:none;border-radius:6px;padding:5px 11px;font-size:.76rem;font-weight:700;cursor:pointer}
+.tbtn.go{background:var(--ac);color:#fff}
+.tbtn.rst{background:var(--border);color:var(--muted)}
+
+/* ═══ WORKSPACE ═══ */
+.ws{padding:0}
+.wsec{border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden}
+.wshdr{display:flex;align-items:center;gap:10px;padding:11px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 8%,#fff),#fff);border-bottom:1px solid var(--border);font-weight:700;font-size:.92rem}
+.wnbadge{width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wbody{padding:16px}
+.whint{font-size:.84rem;color:var(--muted);margin-bottom:12px;font-style:italic;line-height:1.5}
+.flbl{display:block;font-size:.76rem;font-weight:700;margin-bottom:5px;margin-top:12px}
+.flbl:first-child{margin-top:0}
+textarea.wta{width:100%;border:1px solid var(--border);border-radius:7px;padding:9px 11px;font-size:.85rem;font-family:inherit;line-height:1.5;resize:vertical;transition:border-color .15s;color:var(--text)}
+textarea.wta:focus{outline:none;border-color:var(--ac)}
+input.wi{width:100%;border:1px solid var(--border);border-radius:7px;padding:7px 11px;font-size:.85rem;font-family:inherit;transition:border-color .15s}
+input.wi:focus{outline:none;border-color:var(--ac)}
+/* Radio */
+.rgrp{display:flex;flex-direction:column;gap:7px}
+.rinl{display:flex;flex-wrap:wrap;gap:7px}
+.rlbl{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border:1px solid var(--border);border-radius:7px;cursor:pointer;transition:all .15s;background:#fff}
+.rlbl:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 6%,#fff)}
+.rlbl input{margin-top:2px;accent-color:var(--ac)}
+.rlbl span{font-size:.85rem;font-weight:600}
+.rlbl small{display:block;font-size:.76rem;color:var(--muted);margin-top:2px;font-weight:400}
+.rinl .rlbl{align-items:center}
+.rinl .rlbl small{display:none}
+/* Table */
+.tw{overflow-x:auto;margin:7px 0;border-radius:7px;border:1px solid var(--border)}
+.wt{width:100%;border-collapse:collapse;font-size:.82rem}
+.wt th{background:#f8f9fa;padding:9px 12px;text-align:left;font-weight:700;font-size:.74rem;border-bottom:2px solid var(--border);white-space:nowrap}
+.wt td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.wt tr:last-child td{border-bottom:none}
+.wt .rh{font-weight:600;background:#fafbfc;font-size:.78rem;white-space:nowrap}
+.ec{min-width:110px;border-left:1px solid var(--border) !important}
+.ec:focus{outline:none;background:color-mix(in srgb,var(--ac) 5%,#fff)}
+/* Checklist */
+.cl{display:flex;flex-direction:column;gap:7px}
+.ci{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border:1px solid var(--border);border-radius:7px;cursor:pointer;transition:all .15s;background:#fff;font-size:.85rem}
+.ci:has(input:checked){border-color:#22c55e;background:#f0fdf4}
+.ci input{margin-top:2px;accent-color:#22c55e;flex-shrink:0}
+/* Select */
+select.ws2{border:1px solid var(--border);border-radius:6px;padding:6px 9px;font-size:.82rem;font-family:inherit;background:#fff;cursor:pointer;width:100%}
+select.ws2:focus{outline:none;border-color:var(--ac)}
+/* Chart */
+.chrtc{position:relative;margin:10px 0;border:1px solid var(--border);border-radius:9px;padding:14px;background:#fff}
+.chrthint{font-size:.76rem;color:var(--muted);margin-bottom:6px;font-style:italic}
+/* Slider */
+.sldw{margin:12px 0}
+.sldlbl{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:5px}
+input[type=range].wsld{width:100%;accent-color:var(--ac)}
+.sldval{font-size:1.1rem;font-weight:800;color:var(--ac);text-align:center;margin-top:3px}
+/* ROI calculator */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:540px){.calc-grid{grid-template-columns:1fr}}
+.calc-res{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #86efac;border-radius:8px;padding:13px 15px;margin-top:12px}
+.calc-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #bbf7d0;font-size:.85rem}
+.calc-row:last-child{border:none;font-weight:800;font-size:.95rem}
+.calc-val{font-weight:700;color:#15803d}
+/* AI Act */
+.aias-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+@media(max-width:560px){.aias-grid{grid-template-columns:1fr}}
+.aias{padding:12px 14px;border:2px solid var(--border);border-radius:9px;background:#fff;transition:all .2s}
+.aias.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 5%,#fff)}
+.aias-id{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:3px}
+.aias-name{font-size:.88rem;font-weight:700}
+.airisk-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:500px){.airisk-grid{grid-template-columns:1fr}}
+.airzone{border:2px dashed var(--border);border-radius:9px;padding:12px 14px;min-height:70px;transition:all .2s}
+.airzone.filled{border-style:solid}
+.r-interdit .airzone-t,.r-interdit.airzone{border-color:#ef4444}
+.r-haut .airzone-t,.r-haut.airzone{border-color:#f97316}
+.r-limite .airzone-t,.r-limite.airzone{border-color:#eab308}
+.r-minimal .airzone-t,.r-minimal.airzone{border-color:#22c55e}
+.airzone-t{font-size:.74rem;font-weight:800;text-transform:uppercase;margin-bottom:6px}
+.r-interdit .airzone-t{color:#ef4444}
+.r-haut .airzone-t{color:#f97316}
+.r-limite .airzone-t{color:#eab308}
+.r-minimal .airzone-t{color:#22c55e}
+.asys-chip{display:inline-flex;align-items:center;gap:5px;background:#f8f9fa;border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-size:.78rem;font-weight:600;margin:2px;cursor:pointer}
+.asys-chip:hover{background:#fee2e2;border-color:#fca5a5}
+/* Matrix */
+.matgrid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:9px;overflow:hidden;margin:10px 0}
+.matcell{border:1px solid var(--border);min-height:70px;padding:7px;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;transition:background .15s;position:relative}
+.matcell-lbl{position:absolute;bottom:3px;right:5px;font-size:.6rem;color:var(--border)}
+.matcell:hover{background:color-mix(in srgb,var(--ac) 4%,#fff)}
+.uc-chip{display:inline-flex;align-items:center;padding:3px 7px;border-radius:4px;font-size:.74rem;font-weight:700;cursor:pointer;border:1px solid;white-space:nowrap}
+/* Pipeline builder */
+.pipe-grid{display:grid;gap:10px}
+.pipe-stage{display:grid;grid-template-columns:130px 1fr;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.pipe-name{background:#1e293b;color:#fff;padding:10px 12px;font-size:.78rem;font-weight:700;display:flex;align-items:center}
+.pipe-body{padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+/* Few-shot */
+.fs-grid{display:grid;gap:12px}
+.fs-card{border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.fs-type{padding:7px 12px;font-size:.74rem;font-weight:800;color:#fff}
+.fs-body{padding:11px 12px;display:grid;gap:7px}
+/* Info/warning boxes */
+.ibox{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;font-size:.82rem;color:#1e40af;margin:9px 0;line-height:1.5}
+.wbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px 14px;font-size:.82rem;color:#c2410c;margin:9px 0;line-height:1.5}
+/* Overview */
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.ovc{background:var(--card);border-radius:var(--r);border:1px solid var(--border);padding:20px;cursor:pointer;transition:all .2s;border-top:4px solid var(--ac);box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.ovc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.ovm{font-size:.76rem;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.ovt{font-size:.94rem;font-weight:700;line-height:1.3;margin-bottom:9px}
+.ovmeta{display:flex;gap:7px;align-items:center;font-size:.76rem;color:var(--muted);flex-wrap:wrap}
+.mpb{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:10px}
+.mpbf{height:5px;border-radius:3px;transition:width .4s}
+.srow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.sc{background:var(--card);border-radius:var(--r);padding:16px 18px;border:1px solid var(--border)}
+.sv{font-size:1.7rem;font-weight:900;line-height:1;margin-bottom:3px}
+.sk{font-size:.76rem;color:var(--muted)}
+/* Animations */
+.mv{animation:fi .22s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:580px){main{padding:10px 8px}.chdr{padding:13px}.etab-c{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="logo">Formation <span>IA</span> Avancée</div>
+    <div class="hstats">
+      <div class="sp"><strong>5</strong> Modules</div>
+      <div class="sp"><strong>10</strong> Exercices</div>
+      <div class="sp"><strong>23</strong> Jours</div>
+      <div class="sp">Progression : <strong id="gpct">0%</strong></div>
+    </div>
+  </div>
+  <div class="pbw"><div class="pb" id="gbar"></div></div>
+</header>
+<nav><div class="ni" id="navtabs"></div></nav>
+<main id="mc"></main>
+
+<script>
+/* ═══ DATA ═══ */
+const MODS = [
+  {id:'ov',label:"Vue d'ensemble",color:'#334155',icon:'🗺️'},
+  {id:'m1',label:'M1',full:'Architecture IA',color:'#2d9b6f',icon:'🏗️',days:5,
+   desc:'Architecture avancée des systèmes IA — sélection de modèles, pipelines, infrastructure et contraintes réglementaires.',
+   ex:[
+    {num:'Exercice 1',title:'Choisir le bon modèle IA pour un cas métier',tags:['Architecture IA','Analyse'],fmt:'Individuel ou binôme',dur:45,
+     scen:"Une banque régionale souhaite automatiser la détection de fraudes sur 50 000 transactions journalières. Les données incluent : montant, heure, géolocalisation, type de marchand, historique client (18 mois). Le délai de réponse exigé est < 200ms.",
+     obj:"Appliquer les critères de sélection d'un modèle selon le type de données, le volume, la latence et les contraintes réglementaires (RGPD, explicabilité).",
+     techs:['XGBoost','Random Forest','LLM','Règles métier'],
+     tasks:["Identifier le type de problème ML (classification binaire, régression, clustering…) et justifier ce choix.",
+            "Comparer au moins 3 architectures candidates selon : latence, interprétabilité, volume de données, coût d'entraînement.",
+            "Rédiger une fiche de recommandation avec la décision motivée et les antipatterns évités.",
+            "Identifier les contraintes réglementaires applicables (RGPD, droit à l'explication) et leurs impacts."],
+     del:['Tableau comparatif des 3 architectures','Recommandation motivée (écrit)','Liste des antipatterns identifiés'],diff:2,dlbl:'Intermédiaire'},
+    {num:'Exercice 2',title:'Concevoir un pipeline IA end-to-end',tags:['Architecture pipeline'],fmt:'Groupe (3 pers.)',dur:90,
+     scen:"Un distributeur e-commerce veut un système de recommandation produit en temps réel. Sources : logs de navigation (Kafka), catalogue produits (SQL), historique d'achats (S3). Volume : 2M événements/jour.",
+     obj:"Schématiser les 7 étapes d'un pipeline IA complet, identifier les choix batch vs streaming, anticiper les risques de data leakage.",
+     techs:['Kafka','Spark','MLflow','Feature Store'],
+     tasks:["Dessiner le schéma complet : Collecte → Nettoyage → Feature Eng. → Entraînement → Validation → Déploiement → Monitoring.",
+            "Identifier 3 risques de data leakage dans ce contexte e-commerce et proposer des mécanismes de détection.",
+            "Choisir entre batch (Spark) et streaming (Kafka/Flink) pour chaque étape et justifier.",
+            "Définir la stratégie d'intégration avec le SI existant (ERP, CRM) via les patterns d'API."],
+     del:['Schéma pipeline annoté','Tableau des risques identifiés','Présentation orale 5 min'],diff:3,dlbl:'Avancé'},
+  ]},
+  {id:'m2',label:'M2',full:'Entraînement & Évaluation',color:'#3a8fc4',icon:'📊',days:5,
+   desc:"Entraînement, évaluation & optimisation — diagnostic d'overfitting, comparaison multicritères, SHAP et calibration des seuils.",
+   ex:[
+    {num:'Exercice 1',title:"Diagnostiquer et corriger l'overfitting",tags:['Entraînement & évaluation'],fmt:'Individuel',dur:60,
+     scen:"Un modèle de classification médicale (détection pneumonie sur radios) obtient 98% d'accuracy en train et 71% en test. 5 400 images, split 80/20. CNN ResNet-50 sans augmentation ni régularisation.",
+     obj:"Lire et interpréter des courbes d'apprentissage, diagnostiquer l'overfitting, sélectionner les bonnes techniques correctives.",
+     techs:['Dropout','L2 reg.','Data augmentation','Early stopping'],
+     tasks:["À partir des courbes d'apprentissage (train loss / val loss sur 50 epochs), identifier précisément l'epoch où l'overfitting débute.",
+            "Proposer un plan correctif en 3 actions prioritaires avec paramétrage concret pour chacune.",
+            "Définir les métriques adaptées au contexte médical : justifier pourquoi l'accuracy seule est insuffisante.",
+            "Expliquer comment la validation croisée stratifiée améliorerait l'estimation de la vraie performance."],
+     del:['Rapport de diagnostic (1 page)','Plan correctif argumenté','Sélection et justification métrique'],diff:3,dlbl:'Avancé'},
+    {num:'Exercice 2',title:'Comparer des modèles avec tableau multicritères',tags:['Comparaison modèles','SHAP'],fmt:'Binôme',dur:75,
+     scen:"Une assurance prédit le risque de résiliation (churn) sur 80 000 clients. 3 modèles : régression logistique (AUC 0.74), Random Forest (AUC 0.83), réseau de neurones (AUC 0.85). Budget inférence : 2 000 €/mois.",
+     obj:"Construire une scorecard multi-critères, utiliser SHAP pour interpréter les prédictions, calibrer le seuil de décision.",
+     techs:['SHAP','PR-AUC','AUC-ROC','TCO'],
+     tasks:["Construire un tableau comparatif multicritères (AUC, F1, latence, coût mensuel, explicabilité) pour les 3 modèles.",
+            "Interpréter les valeurs SHAP du Random Forest : identifier les 5 features les plus influentes.",
+            "Calibrer le seuil optimal sachant que le coût d'un faux négatif est 3× celui d'un faux positif.",
+            "Rédiger une recommandation d'une page pour les décideurs, sans jargon technique."],
+     del:['Scorecard comparaison complète','Analyse SHAP commentée','Note décideur (1 page)'],diff:4,dlbl:'Expert'},
+  ]},
+  {id:'m3',label:'M3',full:'IA Générative & Agents',color:'#7b5ea7',icon:'🤖',days:5,
+   desc:"IA générative & agents intelligents — systèmes RAG, prompt engineering avancé, détection d'hallucinations.",
+   ex:[
+    {num:'Exercice 1',title:'Construire un système RAG pour une base documentaire',tags:['IA générative','RAG'],fmt:'Individuel',dur:90,
+     scen:"Un cabinet juridique veut que ses avocats interrogent en langage naturel une base de 3 000 contrats PDF. Réponses sourcées, vérifiables, sans hallucinations. Infrastructure privée.",
+     obj:"Concevoir l'architecture RAG complète (indexation, récupération, génération), choisir les stratégies de chunking, définir les métriques d'évaluation.",
+     techs:['LangChain','ChromaDB','LLaMA','RAGAS','HuggingFace'],
+     tasks:["Schématiser l'architecture RAG : pipeline d'indexation (chunking, embedding, stockage vectoriel) et pipeline d'inférence.",
+            "Comparer 3 stratégies de chunking pour contrats juridiques (fixed-size, semantic, hierarchical) et justifier.",
+            "Rédiger le prompt système avec les garde-fous : sourçage obligatoire, interdiction d'inventer des clauses, format JSON.",
+            "Définir le plan d'évaluation avec 3 métriques RAGAS et 5 questions de test représentatives."],
+     del:["Schéma d'architecture annoté",'Prompt système documenté','Plan évaluation avec métriques'],diff:3,dlbl:'Avancé'},
+    {num:'Exercice 2',title:"Prompt engineering & détection d'hallucinations",tags:['Prompt engineering','Évaluation LLM'],fmt:'Binôme',dur:60,
+     scen:"Une plateforme RH utilise un LLM pour rédiger des synthèses de CV. Des équipes signalent des erreurs factuelles (diplômes inventés, expériences déformées) et des formulations discriminatoires.",
+     obj:"Appliquer les techniques avancées de prompt engineering (CoT, few-shot, guardrails), mesurer le taux d'hallucinations.",
+     techs:['Chain-of-Thought','Few-shot','Guardrails','NLI'],
+     tasks:["Analyser le prompt original et identifier 5 problèmes concrets (contraintes manquantes, ambiguïté, biais).",
+            "Réécrire le prompt : Rôle + Contexte + Tâche + Contraintes négatives + Format JSON + Chain-of-Thought.",
+            "Concevoir 3 exemples few-shot représentatifs (bon résumé, cas limite, erreur à éviter).",
+            "Définir un protocole de mesure du taux d'hallucinations : 20 CVs test, critères, seuil d'alerte."],
+     del:['Audit du prompt original','Prompt réécrit + 3 exemples few-shot','Protocole de test hallucinations'],diff:4,dlbl:'Expert'},
+  ]},
+  {id:'m4',label:'M4',full:'Déploiement & MLOps',color:'#e05c3a',icon:'🚀',days:5,
+   desc:"Déploiement, MLOps & passage à l'échelle — pipelines CI/CD, stratégies de déploiement, monitoring de drift.",
+   ex:[
+    {num:'Exercice 1',title:'Concevoir un pipeline MLOps de bout en bout',tags:['MLOps','CI/CD modèles'],fmt:'Groupe (3 pers.)',dur:90,
+     scen:"Une plateforme de streaming met en production un modèle de recommandation. Nouveau modèle toutes les 2 semaines. SLA : 99.9% de disponibilité. Une dégradation a causé 200K€ de perte lors du dernier déploiement manuel.",
+     obj:"Concevoir un pipeline CI/CD complet pour les modèles ML, choisir la stratégie de déploiement (blue-green, canary), définir le monitoring.",
+     techs:['MLflow','Docker','Kubernetes','GitHub Actions','Evidently'],
+     tasks:["Schématiser le pipeline CI/CD complet : validation → packaging Docker → déploiement Kubernetes → rollback automatique.",
+            "Choisir entre blue-green et canary release, justifier avec les paramètres de trafic et critères go/no-go.",
+            "Définir le dashboard de monitoring : 5 métriques en temps réel, seuils d'alerte, rollback sous 5 minutes.",
+            "Rédiger la checklist go/no-go production (minimum 10 points)."],
+     del:['Schéma pipeline CI/CD annoté','Dashboard monitoring (maquette)','Checklist go/no-go production'],diff:3,dlbl:'Avancé'},
+    {num:'Exercice 2',title:'Détecter le drift et planifier le retraining',tags:['Monitoring','Data drift'],fmt:'Individuel',dur:60,
+     scen:"Un modèle de scoring crédit voit sa précision chuter de 91% à 78%. Le PSI de plusieurs features dépasse 0.25. Impact soupçonné d'une crise économique sur les comportements de remboursement.",
+     obj:"Distinguer data drift, concept drift et label drift, appliquer les tests statistiques (KS, PSI), concevoir une stratégie de retraining.",
+     techs:['PSI','KS test','Evidently AI','Arize'],
+     tasks:["Classifier le type de drift observé (data/concept/label) et justifier le diagnostic.",
+            "Interpréter les PSI pour 8 features : identifier les variables instables, seuils warning (>0.1) et critique (>0.25).",
+            "Comparer 3 stratégies de retraining (mensuel, trigger-based PSI, online learning) et recommander.",
+            "Définir le runbook : rollback < 15 min, mode dégradé, communication équipes et régulateurs."],
+     del:['Rapport de diagnostic drift','Recommandation stratégie retraining','Runbook incident'],diff:4,dlbl:'Expert'},
+  ]},
+  {id:'m5',label:'M5',full:'Gouvernance & Stratégie',color:'#2c4a8c',icon:'⚖️',days:3,
+   desc:"Gouvernance, stratégie & pilotage IA — classification AI Act, obligations légales, feuilles de route et ROI.",
+   ex:[
+    {num:'Exercice 1',title:"Classifier un système IA selon l'AI Act européen",tags:['Gouvernance IA','Conformité'],fmt:'Groupe (4 pers.)',dur:75,
+     scen:"Votre entreprise développe 4 systèmes IA : (A) scoring RH pour trier des CV, (B) chatbot service client e-commerce, (C) reconnaissance faciale temps réel en entrepôt, (D) maintenance prédictive sur machines industrielles.",
+     obj:"Classifier des systèmes IA selon les niveaux de risque AI Act (interdit / haut / limité / minimal), identifier les obligations légales.",
+     techs:['AI Act EU 2024','RGPD Art.22','DPIA','Fairlearn'],
+     tasks:["Classifier chacun des 4 systèmes dans la catégorie AI Act appropriée avec les critères légaux précis.",
+            "Pour chaque système haut risque : lister les 5 obligations légales (documentation, audit, supervision, transparence, registre).",
+            "Identifier les exigences RGPD croisées pour le scoring RH : DPIA, droit à l'explication, minimisation, conservation.",
+            "Rédiger une note de conformité pour le CODIR : risques, actions à 3 mois et 12 mois, budget."],
+     del:['Tableau de classification 4 systèmes','Matrice obligations haut risque','Note conformité CODIR (1 page)'],diff:4,dlbl:'Expert'},
+    {num:'Exercice 2',title:'Construire une feuille de route IA stratégique',tags:['ROI & business case','Feuille de route'],fmt:'Groupe (3 pers.)',dur:90,
+     scen:"Direction générale d'une PME industrielle (450 salariés, CA 80M€). Le PDG veut 'passer à l'IA' sans vision claire. Mission : feuille de route 18 mois avec 3 cas d'usage : maintenance prédictive, optimisation planning, chatbot fournisseurs.",
+     obj:"Cartographier les cas d'usage impact/faisabilité, construire un business case avec ROI chiffré, définir une gouvernance IA PME.",
+     techs:['Matrice impact/faisabilité','TCO','ROI'],
+     tasks:["Positionner les 3 cas d'usage sur une matrice impact/faisabilité. Identifier le 'quick win' Horizon 1 (0-6 mois).",
+            "Construire le business case : coûts (annotation, infra, intégration, maintenance), gains, ROI sur 3 ans.",
+            "Définir la gouvernance IA minimale pour cette PME : rôles clés, cycle de validation, politique de données.",
+            "Préparer les 5 slides CODIR : contexte, feuille de route 3 horizons, ROI pilote, gouvernance, prochaines étapes."],
+     del:["Matrice cas d'usage annotée",'Business case ROI sur 3 ans','5 slides CODIR (présentation orale)'],diff:5,dlbl:'Niveau direction'},
+  ]},
+];
+
+/* ═══ STATE ═══ */
+const S = {cur:'ov', tasks:{}, work:{}, timers:{}};
+try{const sv=JSON.parse(localStorage.getItem('ia3')||'{}');Object.assign(S.tasks,sv.t||{});Object.assign(S.work,sv.w||{});}catch(e){}
+function save(){localStorage.setItem('ia3',JSON.stringify({t:S.tasks,w:S.work}))}
+function sw(k,v){S.work[k]=v;save()}
+function gw(k,d=''){return S.work[k]!==undefined?S.work[k]:d}
+
+/* ═══ CHART DATA ═══ */
+const CHARTS={};
+
+/* Simulated learning curves for M2-E1 */
+const epochs=Array.from({length:50},(_,i)=>i+1);
+function lerp(a,b,t){return a+(b-a)*t}
+const trainLoss=epochs.map(e=>Math.max(0.04,0.85*Math.exp(-e/9)+0.04+(Math.random()-.5)*.018));
+const valLoss=epochs.map(e=>{
+  if(e<=18)return Math.max(0.15,0.88*Math.exp(-e/11)+0.14+(Math.random()-.5)*.025);
+  return 0.3+(e-18)*0.011+(Math.random()-.5)*.02;
+});
+
+/* SHAP data M2-E2 */
+const shapFeats=['Ancienneté contrat','Nb réclamations 12m','Dernier contact support','Prime annuelle','Nb produits souscrits','Âge client','Canal souscription','Score satisfaction'];
+const shapVals=[0.42,0.38,0.29,0.24,0.21,0.15,0.11,0.08];
+
+/* PSI data M4-E2 */
+const psiFeats=['Score crédit','Ratio endettement','Historique retards','Revenus mensuels','Ancienneté emploi','Nb crédits actifs','Type logement','Âge'];
+const psiVals=[0.31,0.28,0.19,0.14,0.09,0.07,0.04,0.03];
+
+/* ═══ UTILS ═══ */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function ta(k,ph,rows=4){return`<textarea class="wta" rows="${rows}" placeholder="${ph}" oninput="sw('${k}',this.value)">${esc(gw(k))}</textarea>`}
+function inp(k,ph,type='text'){return`<input type="${type}" class="wi" placeholder="${ph}" value="${esc(gw(k))}" oninput="sw('${k}',this.value)">`}
+function numInp(k,ph,min,max){return`<input type="number" class="wi" placeholder="${ph}" min="${min}" max="${max}" value="${esc(gw(k))}" oninput="sw('${k}',this.value);calcROI()">`}
+
+function radio(k,opts,inl=false,col){
+  const c=col||'#2d9b6f';
+  return`<div class="${inl?'rinl':'rgrp'}" style="--ac:${c}">${opts.map(o=>`
+    <label class="rlbl"><input type="radio" name="${k}" value="${o.v}" ${gw(k)===o.v?'checked':''} onchange="sw('${k}',this.value)">
+    <div><span>${o.l}</span>${o.d?`<small>${o.d}</small>`:''}</div></label>`).join('')}</div>`}
+
+function etable(tk,heads,rows){
+  const d=gw(tk)||{};
+  return`<div class="tw"><table class="wt"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
+    ${rows.map((r,ri)=>`<tr>${r.map((c,ci)=>ci===0
+      ?`<td class="rh">${c}</td>`
+      :`<td class="ec" contenteditable="true" oninput="stc('${tk}','${ri}-${ci}',this.innerText)">${d[`${ri}-${ci}`]||''}</td>`
+    ).join('')}</tr>`).join('')}</tbody></table></div>`}
+
+function stc(k,ck,v){const d=gw(k)||{};d[ck]=v;sw(k,d)}
+
+function cl(kp,items){
+  return`<div class="cl">${items.map((it,i)=>`
+    <label class="ci"><input type="checkbox" ${gw(kp+i)?'checked':''} onchange="sw('${kp+i}',this.checked)"><span>${it}</span></label>`).join('')}</div>`}
+
+function sel(k,opts){
+  return`<select class="ws2" onchange="sw('${k}',this.value)">
+    <option value="">— Choisir —</option>
+    ${opts.map(o=>`<option value="${o.v}" ${gw(k)===o.v?'selected':''}>${o.l}</option>`).join('')}</select>`}
+
+function wsec(n,title,body,col){
+  return`<div class="wsec"><div class="wshdr" style="--ac:${col}"><div class="wnbadge">${n}</div><span>${title}</span></div><div class="wbody">${body}</div></div>`}
+
+/* ═══ WORKSPACE RENDERERS ═══ */
+
+/* M1-E1 */
+function wsM1E1(col){
+  return wsec(1,'Identifier le type de problème ML',`
+    <p class="whint">Quel type de problème Machine Learning s'applique à la détection de fraude bancaire ?</p>
+    ${radio('m1e1t1',[ {v:'bin',l:'Classification binaire',d:'Fraude (1) ou Non-fraude (0)'},
+      {v:'multi',l:'Classification multiclasse',d:'Plusieurs catégories de fraude'},{v:'reg',l:'Régression',d:'Prédire un score continu'},
+      {v:'ano',l:'Détection d\'anomalies',d:'Identifier les transactions inhabituelles'},{v:'clust',l:'Clustering',d:'Grouper les transactions'}],false,col)}
+    <label class="flbl">Justification :</label>${ta('m1e1j1','Expliquez pourquoi ce type de problème est le plus adapté...',3)}`,col)
+  +wsec(2,'Comparer 3 architectures candidates',`
+    <p class="whint">Complétez le tableau comparatif. Cliquez sur une cellule pour la modifier.</p>
+    ${etable('m1e1t2',['Critère','XGBoost','Random Forest','LLM'],
+      [['Latence estimée (ms)','','',''],['Interprétabilité','','',''],["Volume de données req.",'','',''],
+       ["Coût d'entraînement",'','',''],['Conformité RGPD','','',''],['Note globale /5','','','']])}`,col)
+  +wsec(3,'Fiche de recommandation',`
+    <label class="flbl">Architecture recommandée :</label>
+    ${radio('m1e1r',[ {v:'xgb',l:'XGBoost'},{v:'rf',l:'Random Forest'},{v:'llm',l:'LLM'},{v:'rul',l:'Règles métier'},{v:'hyb',l:'Hybride'}],true,col)}
+    <label class="flbl">Motivation (technique + métier) :</label>${ta('m1e1mot','Justifiez votre choix : latence, interprétabilité, RGPD...',4)}
+    <label class="flbl">Antipatterns à éviter :</label>
+    ${cl('m1e1ap',['Utiliser un LLM pour de la classification tabulaire simple',
+      'Ignorer la contrainte de latence < 200ms','Choisir un modèle boîte noire en contexte réglementé',
+      "Entraîner sans données d'historique suffisantes","Déployer sans plan d'explicabilité (RGPD Art. 22)"])}`,col)
+  +wsec(4,'Contraintes réglementaires',`
+    <label class="flbl">Contraintes applicables :</label>
+    ${cl('m1e1rg',["Art. 22 RGPD — Droit à ne pas subir de décision entièrement automatisée",
+      "Obligation d'explicabilité des décisions (scoring/fraude)","Minimisation des données — collecter uniquement le nécessaire",
+      "Durée de conservation limitée des données transactionnelles","DPIA requise si traitement à grande échelle"])}
+    <label class="flbl">Impact sur le choix technique :</label>${ta('m1e1ri','Comment ces contraintes influencent-elles votre recommandation ?',3)}`,col)
+}
+
+/* M1-E2 */
+function wsM1E2(col){
+  const stages=['Collecte','Nettoyage','Feature Engineering','Entraînement','Validation','Déploiement','Monitoring'];
+  const techOptions=[
+    [{v:'kafka',l:'Kafka'},{v:'fluentd',l:'Fluentd'},{v:'s3',l:'S3'},{v:'api',l:'API REST'}],
+    [{v:'spark',l:'Spark'},{v:'pandas',l:'Pandas'},{v:'dbt',l:'dbt'},{v:'great',l:'Great Expectations'}],
+    [{v:'feast',l:'Feast'},{v:'tecton',l:'Tecton'},{v:'pandas',l:'Pandas'},{v:'spark',l:'Spark SQL'}],
+    [{v:'sklearn',l:'Scikit-learn'},{v:'tf',l:'TensorFlow'},{v:'torch',l:'PyTorch'},{v:'xgb',l:'XGBoost'}],
+    [{v:'mlflow',l:'MLflow'},{v:'wandb',l:'W&B'},{v:'dvc',l:'DVC'},{v:'pytest',l:'pytest'}],
+    [{v:'docker',l:'Docker'},{v:'k8s',l:'Kubernetes'},{v:'fast',l:'FastAPI'},{v:'seldon',l:'Seldon'}],
+    [{v:'evid',l:'Evidently'},{v:'prom',l:'Prometheus'},{v:'graf',l:'Grafana'},{v:'arize',l:'Arize'}],
+  ];
+  const pipeHtml=stages.map((s,i)=>`<div class="pipe-stage">
+    <div class="pipe-name">${i+1}. ${s}</div>
+    <div class="pipe-body">
+      <label class="flbl" style="margin-top:0">Technologie :</label>
+      ${sel(`m1e2t${i}`,techOptions[i])}
+      <label class="flbl">Mode :</label>
+      ${radio(`m1e2m${i}`,[{v:'batch',l:'Batch'},{v:'stream',l:'Streaming'},{v:'both',l:'Les deux'}],true,col)}
+    </div></div>`).join('');
+  return wsec(1,'Schéma du pipeline complet',`
+    <p class="whint">Sélectionnez la technologie et le mode (batch/streaming) pour chaque étape.</p>
+    <div class="pipe-grid">${pipeHtml}</div>`,col)
+  +wsec(2,'Risques de data leakage',`
+    <p class="whint">Identifiez 3 risques de data leakage dans ce contexte e-commerce.</p>
+    ${[1,2,3].map(n=>`
+    <label class="flbl">Risque ${n} — Description :</label>${ta(`m1e2r${n}d`,'Ex: Utilisation de données futures dans le feature engineering...',2)}
+    <label class="flbl">Mécanisme de détection :</label>${ta(`m1e2r${n}m`,'Comment détecter ce risque automatiquement ?',2)}`).join('<hr style="margin:14px 0;border-color:var(--border)">')}`,col)
+  +wsec(3,'Batch vs Streaming — justification',`${ta('m1e2bsvs','Résumez vos choix batch/streaming par étape et justifiez les décisions clés...',5)}`,col)
+  +wsec(4,"Stratégie d'intégration SI",`
+    <label class="flbl">Pattern d'intégration retenu :</label>
+    ${radio('m1e2int',[{v:'rest',l:'REST API',d:'Appels synchrones temps réel'},{v:'event',l:'Event-driven',d:'Messages asynchrones via Kafka'},
+      {v:'batch',l:'Batch ETL',d:'Transferts planifiés en lot'},{v:'hybrid',l:'Hybride',d:'Combinaison selon les besoins'}],false,col)}
+    <label class="flbl">Justification et points de vigilance :</label>${ta('m1e2intj','Expliquez comment vous intégrerez ERP et CRM...',4)}`,col)
+}
+
+/* M2-E1 */
+function wsM2E1(col){
+  const epochVal=gw('m2e1ep','18');
+  return wsec(1,"Identifier l'epoch d'overfitting",`
+    <p class="whint">Observez les courbes d'apprentissage ci-dessous. Déplacez le curseur pour marquer l'epoch où l'overfitting débute.</p>
+    <div class="chrtc"><canvas id="lc-chart" height="200"></canvas></div>
+    <div class="sldw">
+      <div class="sldlbl"><span>Epoch 1</span><span>Epoch 50</span></div>
+      <input type="range" class="wsld" style="--ac:${col}" min="1" max="50" value="${epochVal}"
+        oninput="sw('m2e1ep',this.value);document.getElementById('ep-val').textContent='Epoch '+this.value;updateLCMarker(this.value)">
+      <div class="sldval" id="ep-val">Epoch ${epochVal}</div>
+    </div>
+    <label class="flbl">Justification (signes d'overfitting observés) :</label>${ta('m2e1epj',"Décrivez ce que vous observez sur les courbes à cette epoch...",3)}`,col)
+  +wsec(2,'Plan correctif en 3 actions',`
+    ${[{k:'da',l:'Action 1 — Data Augmentation'},{k:'reg',l:'Action 2 — Régularisation'},{k:'es',l:'Action 3 — Early Stopping'}].map(a=>`
+    <label class="flbl">${a.l} — Paramétrage concret :</label>
+    ${ta(`m2e1${a.k}`,'Ex: Rotation ±15°, flip horizontal, zoom 10%... / L2 lambda=0.001... / patience=5 epochs...',3)}`).join('')}`,col)
+  +wsec(3,'Métriques adaptées au contexte médical',`
+    <label class="flbl">Pourquoi l'accuracy seule est insuffisante :</label>${ta('m2e1wha',"Expliquez le problème des classes déséquilibrées en contexte médical...",3)}
+    <label class="flbl">Métrique(s) à prioriser :</label>
+    ${radio('m2e1met',[{v:'prec',l:'Précision',d:'Minimiser les faux positifs'},{v:'rec',l:'Rappel (Sensibilité)',d:'Minimiser les faux négatifs — priorité en médical'},
+      {v:'f1',l:'F1-Score',d:'Équilibre précision/rappel'},{v:'auc',l:'AUC-ROC',d:'Performance globale du classifieur'},{v:'prauc',l:'PR-AUC',d:'Recommandé pour classes déséquilibrées'}],false,col)}
+    <label class="flbl">Justification du choix :</label>${ta('m2e1metj','Pourquoi cette métrique est-elle la plus adaptée pour la détection de pneumonie ?',3)}`,col)
+  +wsec(4,'Validation croisée stratifiée',`${ta('m2e1cv',"Expliquez comment la validation croisée stratifiée (k-fold) améliorerait l'estimation...",5)}`,col)
+}
+
+/* M2-E2 */
+function wsM2E2(col){
+  const thresh=gw('m2e2th','0.5');
+  return wsec(1,'Scorecard multicritères',`
+    <p class="whint">Complétez le tableau. Les valeurs AUC sont pré-remplies. Estimez les autres critères.</p>
+    ${etable('m2e2sc',['Critère','Régression Logistique','Random Forest','Réseau de neurones'],
+      [['AUC-ROC','0.74','0.83','0.85'],['F1-Score (seuil 0.5)','','',''],
+       ['Latence inférence (ms)','','',''],['Coût mensuel (€)','','',''],
+       ['Explicabilité (1-5)','','',''],['Temps maintenance (j/mois)','','',''],['Score global /30','','',']])}`,col)
+  +wsec(2,'Analyse SHAP — Random Forest',`
+    <p class="whint">Voici les valeurs SHAP du modèle Random Forest. Classez les features par importance et commentez leur impact.</p>
+    <div class="chrtc"><canvas id="shap-chart" height="220"></canvas></div>
+    <label class="flbl">Commentaire sur les 5 features les plus influentes :</label>
+    ${ta('m2e2shap','Feature 1 (Ancienneté contrat) : plus le client est ancien, moins il churne car...',5)}`,col)
+  +wsec(3,'Calibration du seuil de décision',`
+    <p class="whint">Le coût d'un faux négatif (client churné non détecté) est 3× le coût d'un faux positif. Quel seuil minimise le coût total ?</p>
+    <div class="sldw">
+      <div class="sldlbl"><span>Seuil 0.1 (agressif)</span><span>Seuil 0.9 (conservateur)</span></div>
+      <input type="range" class="wsld" style="--ac:${col}" min="1" max="9" value="${Math.round(parseFloat(thresh)*10)}"
+        oninput="sw('m2e2th',(this.value/10).toFixed(1));updateThreshCalc(this.value/10)">
+      <div class="sldval" id="th-val">Seuil : ${thresh}</div>
+    </div>
+    <div id="thresh-result" class="calc-res" style="margin-top:10px">
+      <div class="calc-row"><span>Faux Positifs estimés</span><span class="calc-val" id="tc-fp">—</span></div>
+      <div class="calc-row"><span>Faux Négatifs estimés</span><span class="calc-val" id="tc-fn">—</span></div>
+      <div class="calc-row"><span>Coût FP (1×)</span><span class="calc-val" id="tc-cfp">—</span></div>
+      <div class="calc-row"><span>Coût FN (3×)</span><span class="calc-val" id="tc-cfn">—</span></div>
+      <div class="calc-row"><span>💰 Coût total estimé</span><span class="calc-val" id="tc-tot">—</span></div>
+    </div>
+    <label class="flbl">Seuil retenu et justification :</label>${ta('m2e2thj','Expliquez votre choix de seuil et son impact métier...',3)}`,col)
+  +wsec(4,'Recommandation décideurs',`
+    <div class="ibox">💡 Rédigez cette note sans aucun terme technique. Expliquez "quoi" et "pourquoi", pas "comment".</div>
+    ${ta('m2e2rec','Chère Direction,\n\nNous avons analysé trois approches pour prédire quels clients risquent de résilier leur contrat...',8)}`,col)
+}
+
+/* M3-E1 */
+function wsM3E1(col){
+  return wsec(1,'Architecture RAG — schéma annoté',`
+    <p class="whint">Décrivez chaque composant de l'architecture RAG pour le cabinet juridique.</p>
+    <label class="flbl">Pipeline d'indexation (Collecte → Chunking → Embedding → Stockage vectoriel) :</label>
+    ${ta('m3e1idx','1. Collecte : extraction texte des 3 000 contrats PDF via...\n2. Chunking : découpe en segments de...\n3. Embedding : modèle utilisé...\n4. Stockage : ChromaDB / Pinecone...',5)}
+    <label class="flbl">Pipeline d'inférence (Question → Retrieval → Prompt → Réponse sourcée) :</label>
+    ${ta('m3e1inf','1. Question utilisateur → embedding...\n2. Recherche vectorielle : top-k=...\n3. Construction du prompt...\n4. Génération avec sources citées...',5)}`,col)
+  +wsec(2,'Comparaison des stratégies de chunking',`
+    ${etable('m3e1ck',['Critère','Fixed-size','Semantic','Hierarchical'],
+      [['Taille des chunks','Fixe (ex: 512 tokens)','Variable','Multi-niveaux'],
+       ['Avantages','','',''],['Inconvénients','','',''],
+       ['Adapté aux contrats juridiques ?','','',''],['Recommandation','','',']])}
+    <label class="flbl">Stratégie retenue et justification :</label>${ta('m3e1ckj','Pour des contrats juridiques longs, la stratégie hiérarchique est recommandée car...',3)}`,col)
+  +wsec(3,'Prompt système avec garde-fous',`
+    <p class="whint">Rédigez le prompt système complet. Il doit inclure : rôle, instruction de sourçage, interdictions et format de réponse.</p>
+    <textarea class="wta" rows="10" style="font-family:monospace;font-size:.82rem"
+      placeholder="Tu es un assistant juridique expert. Tu dois UNIQUEMENT répondre sur la base des contrats fournis ci-dessous.
+
+RÈGLES ABSOLUES :
+- Cite TOUJOURS le numéro de contrat et la clause concernée
+- N'invente JAMAIS de clauses qui n'existent pas dans les documents
+- Si l'information n'est pas dans les documents, réponds 'Information non disponible dans la base documentaire'
+
+FORMAT DE RÉPONSE (JSON obligatoire) :
+{
+  'reponse': '...',
+  'sources': [{'contrat': 'C-001', 'clause': '3.2', 'extrait': '...'}]
+}"
+      oninput="sw('m3e1pr',this.value)">${esc(gw('m3e1pr'))}</textarea>`,col)
+  +wsec(4,'Plan évaluation RAGAS',`
+    <label class="flbl">Métriques RAGAS sélectionnées :</label>
+    ${cl('m3e1rg',['Faithfulness — Les réponses sont-elles fidèles aux documents sources ?',
+      'Answer Relevance — Les réponses répondent-elles à la question posée ?',
+      'Context Precision — Les chunks récupérés sont-ils pertinents ?',
+      'Context Recall — Les informations nécessaires sont-elles bien récupérées ?',
+      'Answer Correctness — Les réponses sont-elles factuellement correctes ?'])}
+    <label class="flbl">5 questions de test représentatives :</label>
+    ${[1,2,3,4,5].map(n=>`<label class="flbl">Question ${n} :</label>${inp(`m3e1q${n}`,'Ex: Quelle est la clause de résiliation du contrat C-042 ?')}`).join('')}`,col)
+}
+
+/* M3-E2 */
+function wsM3E2(col){
+  return wsec(1,'Audit du prompt original',`
+    <div class="wbox">⚠️ Prompt original à analyser : <em>"Résume ce CV et donne un retour sur le candidat."</em></div>
+    <p class="whint">Identifiez 5 problèmes concrets dans ce prompt.</p>
+    ${[1,2,3,4,5].map(n=>`
+    <label class="flbl">Problème ${n} — Type :</label>
+    ${sel(`m3e2pt${n}`,[{v:'contr',l:'Manque de contraintes'},{v:'ambi',l:'Ambiguïté'},{v:'fmt',l:'Absence de format de sortie'},
+      {v:'biais',l:'Risque de biais'},{v:'role',l:'Pas de rôle défini'},{v:'ctx',l:'Contexte insuffisant'}])}
+    <label class="flbl">Description du problème :</label>${ta(`m3e2pd${n}`,'Décrivez précisément le problème et ses conséquences...',2)}`).join('<hr style="margin:12px 0;border-color:var(--border)">')}`,col)
+  +wsec(2,'Prompt réécrit',`
+    <p class="whint">Construisez le nouveau prompt section par section.</p>
+    ${[['Rôle','m3e2pr','Tu es un assistant RH expert et impartial. Tu analyses des CV de manière objective...'],
+       ['Contexte','m3e2pc','Ce CV provient d\'un processus de recrutement pour le poste de...'],
+       ['Tâche','m3e2pt','Ton objectif est de produire une synthèse factuelle et structurée du parcours du candidat...'],
+       ['Contraintes négatives','m3e2pn','NE JAMAIS inventer des compétences non mentionnées...\nNE JAMAIS utiliser de formulations discriminatoires...'],
+       ['Format de sortie JSON','m3e2pf','{"synthese": "...", "points_forts": ["..."], "points_attention": ["..."], "recommandation": "..."}']]
+      .map(([lbl,k,ph])=>`<label class="flbl">${lbl} :</label>${ta(k,ph,3)}`).join('')}`,col)
+  +wsec(3,'Exemples few-shot',`
+    <div class="fs-grid">
+      ${[{t:'✅ Bon exemple',bg:'#2d9b6f',k:'m3e2fs1',ph:'INPUT: [CV avec 10 ans expérience en dev Python]\nOUTPUT: {"synthese": "Développeur senior...", "points_forts": [...], ...}'},
+         {t:'⚠️ Cas limite',bg:'#e05c3a',k:'m3e2fs2',ph:'INPUT: [CV avec parcours atypique, reconversion]\nOUTPUT: {"synthese": "Profil en reconversion...", ...}'},
+         {t:'❌ Erreur à éviter',bg:'#7b5ea7',k:'m3e2fs3',ph:'INPUT: [CV avec prénom étranger]\nOUTPUT INCORRECT: "Candidat semblant être d\'origine étrangère..."'}]
+        .map(ex=>`<div class="fs-card"><div class="fs-type" style="background:${ex.bg}">${ex.t}</div>
+          <div class="fs-body">${ta(ex.k,ex.ph,4)}</div></div>`).join('')}
+    </div>`,col)
+  +wsec(4,"Protocole de mesure des hallucinations",`
+    <div class="calc-grid">
+      <div><label class="flbl">Taille du jeu de test :</label>${inp('m3e2ts','20 CVs')}</div>
+      <div><label class="flbl">Seuil d\'acceptabilité (%) :</label>${inp('m3e2seuil','5% max d\'hallucinations')}</div>
+    </div>
+    <label class="flbl">Critères de vérification (pour chaque CV synthétisé) :</label>
+    ${cl('m3e2cr',['Toutes les dates d\'emploi sont exactes','Aucun diplôme inventé ou modifié',
+      'Aucune compétence non mentionnée dans le CV original','Aucune formulation discriminatoire (genre, origine, âge)',
+      'Le format JSON est valide et complet'])}
+    <label class="flbl">Déclencheur d\'alerte et actions correctives :</label>
+    ${ta('m3e2alert','Si taux > 5% : suspension du système, audit manuel...',3)}`,col)
+}
+
+/* M4-E1 */
+function wsM4E1(col){
+  const gonogo=['Performance modèle ≥ seuil défini (ex: AUC ≥ 0.82)',
+    'Tests unitaires et d\'intégration 100% verts','Scan de sécurité Docker (0 vulnérabilités critiques)',
+    'Test de charge réussi (SLA 99.9% sous charge nominale)','Rollback plan documenté et testé',
+    'Monitoring configuré et alertes actives','Approbation Data Science Lead','Approbation Ops/SRE',
+    'Documentation mise à jour (README, changelog)','Notification équipes métier envoyée'];
+  return wsec(1,'Pipeline CI/CD — schéma',`
+    <p class="whint">Décrivez chaque étape du pipeline CI/CD.</p>
+    ${etable('m4e1cd',['Étape','Action','Outil','Critère de succès'],
+      [['1. Validation modèle','Tests métriques automatiques','MLflow',''],
+       ['2. Tests qualité code','Lint + tests unitaires','pytest, ruff',''],
+       ['3. Build image','Packaging Docker','Docker',''],
+       ['4. Tests intégration','Validation API + charge','k6, pytest',''],
+       ['5. Déploiement','Mise en prod progressive','Kubernetes',''],
+       ['6. Monitoring','Surveillance post-déploiement','Evidently',''],
+       ['7. Rollback','Retour version précédente si alerte','ArgoCD',']])}`,col)
+  +wsec(2,'Stratégie de déploiement',`
+    <label class="flbl">Stratégie retenue :</label>
+    ${radio('m4e1strat',[{v:'bg',l:'Blue-Green',d:'2 environnements identiques, bascule instantanée'},
+      {v:'can',l:'Canary Release',d:'Déploiement progressif sur un % du trafic'}],false,col)}
+    <div class="calc-grid">
+      <div><label class="flbl">% trafic initial vers nouvelle version :</label>${inp('m4e1pct','5%')}</div>
+      <div><label class="flbl">Durée d\'observation :</label>${inp('m4e1dur','2h minimum')}</div>
+    </div>
+    <label class="flbl">Critères de go (passer à 100%) :</label>${ta('m4e1go','Latence P99 < 200ms, error rate < 0.1%, AUC ≥ seuil...',3)}
+    <label class="flbl">Critères de no-go (rollback immédiat) :</label>${ta('m4e1nogo','Error rate > 1%, latence P99 > 500ms, AUC < 0.80...',3)}`,col)
+  +wsec(3,'Dashboard de monitoring',`
+    <p class="whint">Définissez les 5 métriques clés à surveiller en temps réel.</p>
+    ${etable('m4e1mon',['Métrique','Seuil warning','Seuil critique','Action'],
+      [['1. Latence P99 (ms)','','',''],['2. Error rate (%)','','',''],['3. AUC en production','','',''],
+       ['4. Data drift PSI','','',''],['5. Débit requêtes/sec','','','']])}
+    <label class="flbl">Procédure de rollback automatique (&lt; 5 min) :</label>
+    ${ta('m4e1rb','1. Détection alerte → 2. Notification PagerDuty → 3. kubectl rollout undo → 4. Vérification...',3)}`,col)
+  +wsec(4,'Checklist go/no-go production',`
+    <p class="whint">Validez chaque point avant tout déploiement en production.</p>
+    ${cl('m4e1gngo',gonogo)}
+    <label class="flbl">Points supplémentaires spécifiques à ce projet :</label>
+    ${ta('m4e1extra','Ajoutez vos critères spécifiques...',3)}`,col)
+}
+
+/* M4-E2 */
+function wsM4E2(col){
+  return wsec(1,'Classification du type de drift',`
+    <p class="whint">Le modèle de scoring crédit voit sa précision chuter de 91% à 78%. PSI de plusieurs features > 0.25. Quel type de drift s'est produit ?</p>
+    ${radio('m4e2dt',[
+      {v:'data',l:'Data Drift',d:'La distribution des features d\'entrée a changé (comportements clients post-crise)'},
+      {v:'concept',l:'Concept Drift',d:'La relation entre features et cible a changé (nouveaux patterns de défaut)'},
+      {v:'label',l:'Label Drift',d:'La distribution des labels (défauts réels) a changé'},
+      {v:'both',l:'Data + Concept Drift',d:'Les deux phénomènes combinés — le plus probable ici'}],false,col)}
+    <label class="flbl">Justification détaillée :</label>${ta('m4e2dtj','Expliquez pourquoi ce type de drift est observé dans ce contexte bancaire post-crise...',4)}`,col)
+  +wsec(2,'Analyse PSI — 8 features',`
+    <p class="whint">Interprétez les valeurs PSI. Rouge = critique (>0.25), Orange = warning (>0.1), Vert = stable.</p>
+    <div class="chrtc"><canvas id="psi-chart" height="220"></canvas></div>
+    ${etable('m4e2psi',['Feature','Valeur PSI','Niveau','Action recommandée'],
+      [['Score crédit','0.31','',''],['Ratio endettement','0.28','',''],['Historique retards','0.19','',''],
+       ['Revenus mensuels','0.14','',''],['Ancienneté emploi','0.09','',''],['Nb crédits actifs','0.07','',''],
+       ['Type logement','0.04','',''],['Âge','0.03','','']])}`,col)
+  +wsec(3,'Stratégie de retraining',`
+    ${etable('m4e2rt',['Critère','Scheduled mensuel','Trigger-based PSI','Online learning'],
+      [['Coût opérationnel','','',''],['Réactivité','','',''],['Risque réglementaire','','',''],
+       ['Complexité technique','','',''],['Recommandé pour ce cas ?','','','']])}
+    <label class="flbl">Recommandation et justification :</label>${ta('m4e2rtj','Pour ce cas bancaire, la stratégie recommandée est... car...',4)}`,col)
+  +wsec(4,"Runbook de gestion d'incident",`
+    <div class="wbox">⏱️ Objectif : rollback opérationnel en moins de 15 minutes.</div>
+    ${[['T+0 min','Détection alerte PSI critique / chute précision','m4e2rb1'],
+       ['T+2 min','Notification équipe on-call et responsable modèle','m4e2rb2'],
+       ['T+5 min','Activation mode dégradé (règles métier en substitution)','m4e2rb3'],
+       ['T+8 min','Rollback vers version N-1 validée','m4e2rb4'],
+       ['T+10 min','Vérification métriques post-rollback','m4e2rb5'],
+       ['T+15 min','Communication équipes + régulateurs (si nécessaire)','m4e2rb6'],
+       ['J+1','Post-mortem et plan de retraining','m4e2rb7']]
+      .map(([t,d,k])=>`<div style="display:grid;grid-template-columns:90px 1fr;gap:10px;margin-bottom:10px;align-items:start">
+        <div style="background:var(--ac);color:#fff;border-radius:6px;padding:5px 8px;font-size:.75rem;font-weight:800;text-align:center">${t}</div>
+        <div><div style="font-size:.82rem;font-weight:600;margin-bottom:4px">${d}</div>${ta(k,'Détaillez la procédure...',2)}</div>
+      </div>`).join('')}`,col)
+}
+
+/* M5-E1 */
+function wsM5E1(col){
+  const systems=[{id:'A',name:'Outil de scoring RH — tri de CV'},{id:'B',name:'Chatbot service client e-commerce'},
+                 {id:'C',name:'Reconnaissance faciale temps réel en entrepôt'},{id:'D',name:'Maintenance prédictive machines industrielles'}];
+  const risks=['interdit','haut','limite','minimal'];
+  const rLabels={interdit:'🚫 Interdit',haut:'🔴 Haut risque',limite:'🟡 Risque limité',minimal:'🟢 Risque minimal'};
+
+  function getAssignment(sysId){return gw('m5e1-'+sysId,'')}
+
+  const sysHtml=systems.map(s=>{
+    const cur=getAssignment(s.id);
+    return`<div class="aias ${cur?'sel':''}" id="aias-${s.id}">
+      <div class="aias-id">Système ${s.id}</div>
+      <div class="aias-name">${s.name}</div>
+      <div style="margin-top:8px">${sel(`m5e1s${s.id}`,[
+        {v:'interdit',l:'🚫 Interdit'},{v:'haut',l:'🔴 Haut risque'},
+        {v:'limite',l:'🟡 Risque limité'},{v:'minimal',l:'🟢 Risque minimal'}])}
+      </div>
+    </div>`;
+  }).join('');
+
+  return wsec(1,'Classification AI Act — 4 systèmes',`
+    <p class="whint">Assignez chaque système à son niveau de risque AI Act. Justifiez ensuite vos choix.</p>
+    <div class="aias-grid">${sysHtml}</div>
+    <div class="ibox">💡 Indices : L'AI Act classe automatiquement comme "haut risque" les systèmes d'IA utilisés en RH (recrutement), biométrie, et certaines infrastructures critiques.</div>
+    <label class="flbl">Justification de vos classifications :</label>${ta('m5e1just','Système A → Haut risque car : impact sur l\'emploi, discrimination possible...\nSystème B → ...',5)}`,col)
+  +wsec(2,'Obligations haut risque',`
+    <p class="whint">Pour chaque système classé "haut risque", listez les 5 obligations légales et désignez un responsable interne.</p>
+    ${etable('m5e1obl',['Obligation','Système A (RH)','Système C (Biométrie)'],
+      [['Documentation technique complète','',''],['Audit continu et logs','',''],['Supervision humaine obligatoire','',''],
+       ['Transparence envers utilisateurs','',''],['Inscription registre EU','',''],['Responsable interne désigné','','']])}`,col)
+  +wsec(3,'Exigences RGPD × AI Act — Système A (Scoring RH)',`
+    ${cl('m5e1rgpd',['DPIA (Analyse d\'Impact) obligatoire — traitement à grande échelle de données sensibles',
+      'Art. 22 RGPD — Droit à ne pas être soumis à une décision entièrement automatisée',
+      'Droit à l\'explication — le candidat peut demander comment la décision a été prise',
+      'Minimisation des données — collecter uniquement ce qui est strictement nécessaire au recrutement',
+      'Durée de conservation limitée — supprimer les données des candidats non retenus après X mois',
+      'Consentement explicite si traitement de données sensibles (handicap, origine...)',
+      'Registre des activités de traitement (RAT) à mettre à jour'])}
+    <label class="flbl">Autres exigences spécifiques :</label>${ta('m5e1rgpdx','Ajoutez vos analyses...',3)}`,col)
+  +wsec(4,'Note de conformité CODIR',`
+    <div class="ibox">📋 Rédigez cette note en langage décideur : pas de jargon technique, focus sur les risques business et les actions.</div>
+    ${ta('m5e1codir','OBJET : Mise en conformité AI Act — État des lieux et plan d\'action\n\nSYSTÈMES ANALYSÉS : 4 systèmes IA en production ou en développement\n\nRISQUES IDENTIFIÉS :\n- [Système A] ...\n- [Système C] ...\n\nACTIONS À 3 MOIS :\n1. ...\n\nACTIONS À 12 MOIS :\n1. ...\n\nBUDGET ESTIMATIF : ...',10)}`,col)
+}
+
+/* M5-E2 */
+function wsM5E2(col){
+  const ucColors={maint:'#2d9b6f',plan:'#3a8fc4',chat:'#e05c3a'};
+  const ucNames={maint:'Maintenance prédictive',plan:'Optimisation planning',chat:'Chatbot fournisseurs'};
+  const matrixCells=[
+    {row:2,col:0,label:'Impact élevé'},{row:2,col:1,label:''},{row:2,col:2,label:''},
+    {row:1,col:0,label:'Impact moyen'},{row:1,col:1,label:''},{row:1,col:2,label:''},
+    {row:0,col:0,label:'Impact faible'},{row:0,col:1,label:''},{row:0,col:2,label:''},
+  ];
+  const ucPositions=gw('m5e2mat',{});
+
+  const matHtml=`<div style="display:grid;grid-template-columns:60px 1fr;gap:0;margin:10px 0">
+    <div style="display:flex;flex-direction:column">
+      ${['Impact élevé','Impact moyen','Impact faible'].map(l=>`<div style="flex:1;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:.7rem;font-weight:700;color:var(--muted);min-height:70px">${l}</div>`).join('')}
+      <div style="height:24px"></div>
+    </div>
+    <div>
+      <div class="matgrid">
+        ${Array.from({length:9},(_,i)=>{
+          const r=2-Math.floor(i/3),c=i%3;
+          const cellKey=`${r}-${c}`;
+          const ucsHere=Object.entries(ucPositions).filter(([k,pos])=>pos===cellKey).map(([k])=>k);
+          return`<div class="matcell" onclick="placeUC('${cellKey}')" title="Cliquez pour placer un cas d'usage">
+            ${ucsHere.map(k=>`<span class="uc-chip" style="background:${ucColors[k]}22;border-color:${ucColors[k]};color:${ucColors[k]}" onclick="event.stopPropagation();removeUC('${k}')" title="Cliquer pour retirer">${ucNames[k]} ×</span>`).join('')}
+          </div>`;
+        }).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);margin-top:4px">
+        ${['Faisabilité faible','Faisabilité moyenne','Faisabilité élevée'].map(l=>`<div style="text-align:center;font-size:.7rem;font-weight:700;color:var(--muted);padding:4px">${l}</div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+    ${Object.entries(ucNames).map(([k,n])=>`<span class="uc-chip" style="background:${ucColors[k]}22;border-color:${ucColors[k]};color:${ucColors[k]};cursor:pointer" onclick="selectUCToPlace('${k}')" id="uc-btn-${k}">${n}</span>`).join('')}
+    <span style="font-size:.76rem;color:var(--muted);align-self:center">← Cliquez un cas d'usage puis cliquez dans la matrice</span>
+  </div>`;
+
+  return wsec(1,"Matrice impact/faisabilité",`
+    <p class="whint">Positionnez les 3 cas d'usage. Cliquez sur un cas d'usage (en bas), puis cliquez sur une case de la matrice.</p>
+    ${matHtml}
+    <label class="flbl">Quick win Horizon 1 (0-6 mois) retenu :</label>
+    ${radio('m5e2qw',[{v:'maint',l:'Maintenance prédictive'},{v:'plan',l:'Optimisation planning'},{v:'chat',l:'Chatbot fournisseurs'}],true,col)}
+    <label class="flbl">Justification :</label>${ta('m5e2qwj','Ce cas est le quick win idéal car les données sont disponibles, la faisabilité technique est élevée et l\'impact métier...',3)}`,col)
+  +wsec(2,'Business case & calculateur ROI',`
+    <p class="whint">Entrez les coûts et gains estimés. Le ROI sur 3 ans se calcule automatiquement.</p>
+    <label class="flbl" style="font-weight:800;color:var(--ac)">📉 Coûts</label>
+    <div class="calc-grid">
+      ${[['Annotation / préparation données (€)','m5e2ca','15000'],['Infrastructure cloud 1ère année (€)','m5e2ci','12000'],
+         ['Développement & intégration (€)','m5e2cd','25000'],['Maintenance annuelle (€)','m5e2cm','8000']].map(([l,k,ph])=>`
+        <div><label class="flbl">${l} :</label>${numInp(k,ph,0,9999999)}</div>`).join('')}
+    </div>
+    <label class="flbl" style="font-weight:800;color:#15803d;margin-top:14px">📈 Gains estimés</label>
+    <div class="calc-grid">
+      ${[['Gains directs année 1 (€)','m5e2gg1','40000'],['Gains directs année 2 (€)','m5e2gg2','60000'],['Gains directs année 3 (€)','m5e2gg3','75000']].map(([l,k,ph])=>`
+        <div><label class="flbl">${l} :</label>${numInp(k,ph,0,9999999)}</div>`).join('')}
+    </div>
+    <div class="calc-res" id="roi-result">
+      <div class="calc-row"><span>Investissement total</span><span class="calc-val" id="roi-inv">—</span></div>
+      <div class="calc-row"><span>Gains cumulés 3 ans</span><span class="calc-val" id="roi-gains">—</span></div>
+      <div class="calc-row"><span>ROI sur 3 ans</span><span class="calc-val" id="roi-pct">—</span></div>
+      <div class="calc-row"><span>💰 Payback period</span><span class="calc-val" id="roi-pb">—</span></div>
+    </div>`,col)
+  +wsec(3,'Gouvernance IA — PME',`
+    <label class="flbl">Rôles clés :</label>
+    ${etable('m5e2gov',['Rôle','Responsable désigné','Missions principales'],
+      [['AI Owner / Sponsor','Direction Générale',''],['Chef de projet IA','DSI ou DAF',''],
+       ['Expert data/technique','Data scientist interne ou prestataire',''],['Comité de validation','Représentants métier',''],
+       ['Délégué RGPD','DPO interne ou externe','']])}
+    <label class="flbl">Politique de données (points clés) :</label>${ta('m5e2pol','1. Inventaire des données disponibles...\n2. Qualité et gouvernance...\n3. RGPD et conformité...',4)}`,col)
+  +wsec(4,'5 slides CODIR — plan de présentation',`
+    <div class="ibox">🎯 Aucun terme technique ! Chaque slide doit être compréhensible par un décideur non-technique.</div>
+    ${[['Slide 1','Contexte & opportunité'],['Slide 2','Feuille de route 3 horizons (0-6m / 6-12m / 12-18m)'],
+       ['Slide 3','ROI du projet pilote (chiffres clés)'],['Slide 4','Gouvernance proposée (qui fait quoi)'],
+       ['Slide 5','Prochaines étapes & budget demandé']].map(([s,t])=>`
+      <label class="flbl">${s} — ${t} :</label>
+      ${ta(`m5e2sl${s.slice(-1)}`,'Contenu de ce slide (bullet points, chiffres clés...)...',3)}`).join('')}`,col)
+}
+
+/* ═══ WORKSPACE DISPATCHER ═══ */
+function renderWorkspace(mid,ei,col){
+  const map={'m1-0':wsM1E1,'m1-1':wsM1E2,'m2-0':wsM2E1,'m2-1':wsM2E2,
+             'm3-0':wsM3E1,'m3-1':wsM3E2,'m4-0':wsM4E1,'m4-1':wsM4E2,
+             'm5-0':wsM5E1,'m5-1':wsM5E2};
+  const fn=map[`${mid}-${ei}`];
+  return fn?fn(col):`<div class="wbody"><p class="whint">Workspace non disponible.</p></div>`;
+}
+
+/* ═══ CHART INIT ═══ */
+function initCharts(mid,ei){
+  const k=`${mid}-${ei}`;
+  if(k==='m2-0')initLC();
+  if(k==='m2-1')initSHAP();
+  if(k==='m4-1')initPSI();
+  if(k==='m5-1')setTimeout(calcROI,100);
+}
+
+function initLC(){
+  const c=document.getElementById('lc-chart');if(!c)return;
+  if(CHARTS.lc){CHARTS.lc.destroy()}
+  const ep=parseInt(gw('m2e1ep','18'));
+  CHARTS.lc=new Chart(c,{type:'line',data:{labels:epochs,datasets:[
+    {label:'Train Loss',data:trainLoss,borderColor:'#3a8fc4',tension:.3,pointRadius:0,borderWidth:2},
+    {label:'Validation Loss',data:valLoss,borderColor:'#e05c3a',tension:.3,pointRadius:0,borderWidth:2},
+    {label:'Epoch marquée',data:epochs.map((e,i)=>e===ep?valLoss[i]:null),borderColor:'#7b5ea7',
+     pointRadius:epochs.map(e=>e===ep?8:0),pointBackgroundColor:'#7b5ea7',showLine:false},
+  ]},options:{responsive:true,plugins:{legend:{position:'top'},tooltip:{mode:'index'}},
+    scales:{y:{title:{display:true,text:'Loss'}},x:{title:{display:true,text:'Epoch'}}}}});
+}
+
+function updateLCMarker(ep){
+  if(!CHARTS.lc)return;
+  const e=parseInt(ep);
+  CHARTS.lc.data.datasets[2].data=epochs.map((ep2,i)=>ep2===e?valLoss[i]:null);
+  CHARTS.lc.data.datasets[2].pointRadius=epochs.map(ep2=>ep2===e?8:0);
+  CHARTS.lc.update();
+}
+
+function initSHAP(){
+  const c=document.getElementById('shap-chart');if(!c)return;
+  if(CHARTS.shap){CHARTS.shap.destroy()}
+  CHARTS.shap=new Chart(c,{type:'bar',data:{
+    labels:shapFeats,
+    datasets:[{label:'Valeur SHAP moyenne',data:shapVals,
+      backgroundColor:shapVals.map((_,i)=>`hsl(${200+i*15},65%,55%)`),borderRadius:5}]
+  },options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}},
+    scales:{x:{title:{display:true,text:'Impact sur la prédiction'}},y:{ticks:{font:{size:11}}}}}});
+}
+
+function initPSI(){
+  const c=document.getElementById('psi-chart');if(!c)return;
+  if(CHARTS.psi){CHARTS.psi.destroy()}
+  CHARTS.psi=new Chart(c,{type:'bar',data:{
+    labels:psiFeats,
+    datasets:[{label:'PSI',data:psiVals,
+      backgroundColor:psiVals.map(v=>v>0.25?'#ef444488':v>0.1?'#f9731688':'#22c55e88'),
+      borderColor:psiVals.map(v=>v>0.25?'#ef4444':v>0.1?'#f97316':'#22c55e'),
+      borderWidth:2,borderRadius:4}]
+  },options:{responsive:true,plugins:{legend:{display:false},annotation:{annotations:{
+    l1:{type:'line',yMin:.1,yMax:.1,borderColor:'#f97316',borderWidth:2,borderDash:[5,5],label:{content:'Warning 0.1',enabled:true}},
+    l2:{type:'line',yMin:.25,yMax:.25,borderColor:'#ef4444',borderWidth:2,borderDash:[5,5],label:{content:'Critique 0.25',enabled:true}},
+  }}},scales:{y:{max:.4,title:{display:true,text:'PSI'}}}}});
+}
+
+function updateThreshCalc(th){
+  const t=parseFloat(th)||0.5;
+  document.getElementById('th-val').textContent=`Seuil : ${t.toFixed(1)}`;
+  const total=80000,churnRate=0.15;
+  const tp=Math.round(total*churnRate*(1-t+.1));
+  const fn=Math.round(total*churnRate*(t-.05));
+  const fp=Math.round(total*(1-churnRate)*t*.3);
+  const costUnit=50;
+  const cfp=fp*costUnit,cfn=fn*costUnit*3;
+  const fmt=n=>n.toLocaleString('fr-FR')+'€';
+  document.getElementById('tc-fp').textContent=fp.toLocaleString('fr-FR');
+  document.getElementById('tc-fn').textContent=fn.toLocaleString('fr-FR');
+  document.getElementById('tc-cfp').textContent=fmt(cfp);
+  document.getElementById('tc-cfn').textContent=fmt(cfn);
+  document.getElementById('tc-tot').textContent=fmt(cfp+cfn);
+}
+
+/* ROI Calculator */
+function calcROI(){
+  const g=k=>parseFloat(gw(k,'0'))||0;
+  const inv=g('m5e2ca')+g('m5e2ci')+g('m5e2cd');
+  const maint=g('m5e2cm');
+  const totalCost=inv+maint*3;
+  const g1=g('m5e2gg1'),g2=g('m5e2gg2'),g3=g('m5e2gg3');
+  const totalGains=g1+g2+g3;
+  const roi=totalCost>0?Math.round((totalGains-totalCost)/totalCost*100):0;
+  // Simple payback
+  let pb='> 3 ans';
+  if(g1>=inv){pb='< 1 an';}
+  else if(g1+g2>=inv+maint){pb='≈ 2 ans';}
+  else if(totalGains>=totalCost){pb='≈ 3 ans';}
+  const fmt=n=>(n||0).toLocaleString('fr-FR')+'€';
+  const el=id=>document.getElementById(id);
+  if(el('roi-inv')){
+    el('roi-inv').textContent=fmt(totalCost);
+    el('roi-gains').textContent=fmt(totalGains);
+    el('roi-pct').textContent=roi+'%';
+    el('roi-pb').textContent=pb;
+  }
+}
+
+/* Matrix interaction */
+let selectedUC=null;
+function selectUCToPlace(k){
+  selectedUC=k;
+  document.querySelectorAll('[id^="uc-btn-"]').forEach(el=>el.style.opacity='0.5');
+  const btn=document.getElementById('uc-btn-'+k);
+  if(btn){btn.style.opacity='1';btn.style.fontWeight='900';}
+}
+function placeUC(cellKey){
+  if(!selectedUC)return;
+  const pos=gw('m5e2mat',{});
+  pos[selectedUC]=cellKey;
+  sw('m5e2mat',pos);
+  selectedUC=null;
+  // Re-render matrix section
+  navigate(S.cur);
+}
+function removeUC(k){
+  const pos=gw('m5e2mat',{});
+  delete pos[k];
+  sw('m5e2mat',pos);
+  navigate(S.cur);
+}
+
+/* ═══ PROGRESS ═══ */
+function getExProg(mid,ei,total){
+  let d=0;
+  for(let i=0;i<total;i++)if(S.tasks[`${mid}-${ei}-${i}`])d++;
+  return d;
+}
+function getModProg(mod){
+  let d=0,t=0;
+  (mod.ex||[]).forEach((ex,ei)=>{t+=ex.tasks.length;d+=getExProg(mod.id,ei,ex.tasks.length)});
+  return{d,t};
+}
+function getAllProg(){
+  let d=0,t=0;
+  MODS.filter(m=>m.ex).forEach(m=>{const p=getModProg(m);d+=p.d;t+=p.t});
+  return{d,t,pct:t?Math.round(d/t*100):0};
+}
+function updateGlobal(){
+  const{pct}=getAllProg();
+  document.getElementById('gbar').style.width=pct+'%';
+  document.getElementById('gpct').textContent=pct+'%';
+}
+
+/* ═══ TASK TOGGLE ═══ */
+function toggleTask(key,mid,ei,total){
+  S.tasks[key]=!S.tasks[key];save();
+  const el=document.getElementById('t-'+key);
+  if(el){
+    const chk=el.querySelector('.tcheck');
+    if(S.tasks[key]){el.classList.add('done');if(chk)chk.textContent='✓';}
+    else{el.classList.remove('done');if(chk)chk.textContent='';}
+  }
+  const done=getExProg(mid,ei,total);
+  const fill=document.getElementById(`pf-${mid}-${ei}`);
+  if(fill)fill.style.width=Math.round(done/total*100)+'%';
+  const ptxt=document.getElementById(`pt-${mid}-${ei}`);
+  if(ptxt)ptxt.textContent=`${done}/${total}`;
+  updateGlobal();renderNav();
+}
+
+/* ═══ TIMERS ═══ */
+function initTimer(k,limitMin){
+  if(!S.timers[k])S.timers[k]={el:0,run:false,lim:limitMin*60};
+}
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function updTimer(k){
+  const t=S.timers[k];if(!t)return;
+  const el=document.getElementById('td-'+k);if(!el)return;
+  el.textContent=fmtTime(t.el);
+  el.className='timerd'+(t.run?' run':'')+(t.el>=t.lim?' over':'');
+}
+function toggleTimer(k){
+  const t=S.timers[k];if(!t)return;
+  if(t.run){clearInterval(t.iv);t.run=false;}
+  else{t.run=true;t.iv=setInterval(()=>{t.el++;updTimer(k);const b=document.getElementById('tb-'+k);if(b)b.textContent=t.run?'⏸ Pause':'▶ Démarrer';},1000);}
+  updTimer(k);const b=document.getElementById('tb-'+k);if(b)b.textContent=t.run?'⏸ Pause':'▶ Démarrer';
+}
+function resetTimer(k){
+  const t=S.timers[k];if(!t)return;
+  clearInterval(t.iv);t.run=false;t.el=0;updTimer(k);
+  const b=document.getElementById('tb-'+k);if(b)b.textContent='▶ Démarrer';
+}
+
+/* ═══ NAV ═══ */
+function renderNav(){
+  const nav=document.getElementById('navtabs');
+  nav.innerHTML=MODS.map(m=>{
+    const isAct=S.cur===m.id;
+    let badge='';
+    if(m.ex){const{d,t}=getModProg(m);if(d>0)badge=`<span class="badge">${d}/${t}</span>`;}
+    return`<button class="nt ${isAct?'active':''}" style="--ac:${m.color}" onclick="navigate('${m.id}')">
+      ${m.icon} ${m.label}${m.full?' · '+m.full:''} ${badge}</button>`;
+  }).join('');
+}
+
+/* ═══ OVERVIEW ═══ */
+function renderOverview(){
+  const{d,t,pct}=getAllProg();
+  let html=`<div class="mv"><div class="srow">
+    <div class="sc"><div class="sv">${d}/${t}</div><div class="sk">Tâches complétées</div></div>
+    <div class="sc"><div class="sv">${pct}%</div><div class="sk">Progression globale</div></div>
+    <div class="sc"><div class="sv">5</div><div class="sk">Modules</div></div>
+    <div class="sc"><div class="sv">10</div><div class="sk">Exercices</div></div>
+    <div class="sc"><div class="sv">23J</div><div class="sk">Durée totale</div></div>
+    <div class="sc"><div class="sv">11h45</div><div class="sk">Temps d'ateliers</div></div>
+  </div>
+  <div class="ovgrid">`;
+  MODS.filter(m=>m.ex).forEach(m=>m.ex.forEach((ex,ei)=>{
+    const done=getExProg(m.id,ei,ex.tasks.length);
+    const p=Math.round(done/ex.tasks.length*100);
+    html+=`<div class="ovc" style="--ac:${m.color}" onclick="navigate('${m.id}')">
+      <div class="ovm">${m.icon} ${m.label} · ${m.full}</div>
+      <div class="ovt">${ex.title}</div>
+      <div class="ovmeta"><span>⏱ ${ex.dur} min</span><span>👥 ${ex.fmt}</span><span>${ex.dlbl}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:10px;margin-bottom:4px"><span>${done}/${ex.tasks.length} tâches</span><span>${p}%</span></div>
+      <div class="mpb"><div class="mpbf" style="width:${p}%;background:${m.color}"></div></div>
+    </div>`;
+  }));
+  html+=`</div></div>`;return html;
+}
+
+/* ═══ MODULE VIEW ═══ */
+function renderModule(mod){
+  const{d,t}=getModProg(mod);
+  const col=mod.color;
+  let html=`<div class="mv" style="--ac:${col}">
+  <div class="mhdr" style="--ac:${col}">
+    <div class="mbadge">${mod.icon} ${mod.label}</div>
+    <div class="minfo"><h2>${mod.full}</h2><p>${mod.desc}</p>
+    <div class="mmeta"><span class="mchip">📅 ${mod.days} jours</span>
+      <span class="mchip">📝 ${mod.ex.length} exercices</span>
+      <span class="mchip" id="mod-prog-chip">✅ ${d} / ${t} tâches</span></div></div>
+  </div><div class="egrid">`;
+
+  mod.ex.forEach((ex,ei)=>{
+    const done=getExProg(mod.id,ei,ex.tasks.length);
+    const pct=Math.round(done/ex.tasks.length*100);
+    const tk=`${mod.id}-${ei}`;
+    initTimer(tk,ex.dur);
+    const diff=Array.from({length:5},(_,i)=>`<div class="ddot ${i<ex.diff?'on':''}"></div>`).join('');
+    html+=`<div class="ecard" style="--ac:${col}" id="ec-${tk}">
+      <div class="chdr" style="--ac:${col}">
+        <div class="cnum">${mod.label} · ${ex.num}</div>
+        <div class="ctw">
+          <div class="ctitle">${ex.title}</div>
+          <div class="ctags">${ex.tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">👥 ${ex.fmt}</span></div>
+        </div>
+        <div class="ctime">⏱ ${ex.dur} min</div>
+      </div>
+      <div class="cprog">
+        <div class="cprog-bar"><div class="cprog-fill" id="pf-${tk}" style="width:${pct}%;background:${col}"></div></div>
+        <span class="cprog-txt" id="pt-${tk}">${done}/${ex.tasks.length}</span>
+      </div>
+      <div class="etabs" style="--ac:${col}">
+        <button class="etab active" onclick="switchTab('${tk}',0,this)" style="--ac:${col}">📋 Présentation</button>
+        <button class="etab" onclick="switchTab('${tk}',1,this)" style="--ac:${col}">⚒️ Atelier</button>
+        <button class="etab" onclick="switchTab('${tk}',2,this)" style="--ac:${col}">📝 Notes</button>
+      </div>
+      <!-- TAB 0: Présentation -->
+      <div class="etab-c active" id="tab-${tk}-0">
+        <div class="tcol">
+          <div class="sbox scen"><div class="blbl">📋 Scénario</div><p>${ex.scen}</p></div>
+          <div class="sbox obj"><div class="blbl">🎯 Objectifs</div><p>${ex.obj}</p>
+            <div class="tpills">${ex.techs.map(t=>`<span class="tpill">${t}</span>`).join('')}</div>
+          </div>
+        </div>
+        <div class="stitle">Tâches à réaliser</div>
+        ${ex.tasks.map((task,ti)=>{
+          const key=`${mod.id}-${ei}-${ti}`;const isDone=!!S.tasks[key];
+          return`<div class="titem ${isDone?'done':''}" id="t-${key}" onclick="toggleTask('${key}','${mod.id}',${ei},${ex.tasks.length})" style="--ac:${col}">
+            <div class="tnum" style="background:${col}">${ti+1}</div>
+            <div class="ttxt">${task}</div>
+            <div class="tcheck">${isDone?'✓':''}</div>
+          </div>`;}).join('')}
+        <div class="cftr">
+          <div><div class="stitle">Livrables</div>
+            <ul class="dlist" style="--ac:${col}">${ex.del.map(d=>`<li>${d}</li>`).join('')}</ul>
+          </div>
+          <div><div class="stitle">Difficulté</div>
+            <div class="ddots" style="--ac:${col}">${diff}</div>
+            <div class="dtxt">${ex.dlbl}</div>
+            <div class="timerw" style="--ac:${col}">
+              <div><div style="font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:3px">Chrono</div>
+                <div style="font-size:.72rem;color:var(--muted)">Limite : ${ex.dur} min</div></div>
+              <div class="timerd" id="td-${tk}">00:00</div>
+              <button class="tbtn go" style="background:${col}" id="tb-${tk}" onclick="toggleTimer('${tk}')">▶ Démarrer</button>
+              <button class="tbtn rst" onclick="resetTimer('${tk}')">↺</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- TAB 1: Atelier -->
+      <div class="etab-c" id="tab-${tk}-1">
+        <div class="ws" style="--ac:${col}">${renderWorkspace(mod.id,ei,col)}</div>
+      </div>
+      <!-- TAB 2: Notes -->
+      <div class="etab-c" id="tab-${tk}-2">
+        <div style="padding:0"><h3 style="font-size:.88rem;font-weight:700;margin-bottom:10px">📝 Mes notes libres</h3>
+          ${ta(`notes-${tk}`,'Vos notes, idées, références, questions...',10)}
+        </div>
+      </div>
+    </div>`;
+  });
+
+  html+=`</div></div>`;return html;
+}
+
+/* ═══ TAB SWITCH ═══ */
+function switchTab(ek,idx,btn){
+  const card=btn.closest('.ecard');
+  card.querySelectorAll('.etab').forEach(b=>b.classList.remove('active'));
+  card.querySelectorAll('.etab-c').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  const tc=document.getElementById(`tab-${ek}-${idx}`);
+  if(tc)tc.classList.add('active');
+  if(idx===1){
+    const mid=ek.split('-')[0];const ei=parseInt(ek.split('-')[1]);
+    setTimeout(()=>initCharts(mid,ei),50);
+    if(ek==='m5-1')setTimeout(calcROI,100);
+  }
+  // restore timer display
+  updTimer(ek);
+}
+
+/* ═══ NAVIGATE ═══ */
+function navigate(mid){
+  S.cur=mid;renderNav();
+  const mc=document.getElementById('mc');
+  if(mid==='ov'){mc.innerHTML=renderOverview();}
+  else{
+    const mod=MODS.find(m=>m.id===mid);
+    if(mod){mc.innerHTML=renderModule(mod);
+      mod.ex.forEach((_,ei)=>{const k=`${mod.id}-${ei}`;updTimer(k);
+        const t=S.timers[k];if(t&&t.run){const b=document.getElementById('tb-'+k);if(b)b.textContent='⏸ Pause';}});}
+  }
+}
+
+/* INIT */
+renderNav();navigate('ov');updateGlobal();
+// Initial threshold calc if on m2
+setTimeout(()=>{updateThreshCalc(gw('m2e2th','0.5'));calcROI();},200);
+</script>
+</body>
+</html>

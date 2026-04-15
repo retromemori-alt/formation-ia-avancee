@@ -231,6 +231,12 @@ input[type=range].wsld{width:100%;accent-color:var(--ac)}
 <main id="mc"></main>
 
 <script>
+/* Détecteur d'erreurs */
+window.onerror=function(msg,url,line,col,err){
+  document.getElementById('mc').innerHTML='<div style="padding:24px;color:#dc2626;font-family:monospace;background:#fef2f2;border:2px solid #fca5a5;border-radius:12px;margin:20px"><strong>❌ Erreur JavaScript détectée :</strong><br><br>'+msg+'<br><br>Ligne : '+line+'<br>'+( err?err.stack:'')+'</div>';
+  document.getElementById('navtabs').innerHTML='<span style="color:#f87171;padding:10px">Erreur — voir le contenu de la page</span>';
+  return true;
+};
 /* ═══ DATA ═══ */
 const MODS = [
   {id:'ov',label:"Vue d'ensemble",color:'#334155',icon:'🗺️'},

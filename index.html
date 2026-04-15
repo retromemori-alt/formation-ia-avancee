@@ -887,23 +887,6 @@ function initPSI(){
   }}},scales:{y:{max:.4,title:{display:true,text:'PSI'}}}}});
 }
 
-function updateThreshCalc(th){
-  const t=parseFloat(th)||0.5;
-  document.getElementById('th-val').textContent=`Seuil : ${t.toFixed(1)}`;
-  const total=80000,churnRate=0.15;
-  const tp=Math.round(total*churnRate*(1-t+.1));
-  const fn=Math.round(total*churnRate*(t-.05));
-  const fp=Math.round(total*(1-churnRate)*t*.3);
-  const costUnit=50;
-  const cfp=fp*costUnit,cfn=fn*costUnit*3;
-  const fmt=n=>n.toLocaleString('fr-FR')+'€';
-  document.getElementById('tc-fp').textContent=fp.toLocaleString('fr-FR');
-  document.getElementById('tc-fn').textContent=fn.toLocaleString('fr-FR');
-  document.getElementById('tc-cfp').textContent=fmt(cfp);
-  document.getElementById('tc-cfn').textContent=fmt(cfn);
-  document.getElementById('tc-tot').textContent=fmt(cfp+cfn);
-}
-
 /* ROI Calculator */
 function calcROI(){
   const g=k=>parseFloat(gw(k,'0'))||0;
@@ -1168,10 +1151,24 @@ function navigate(mid){
   }
 }
 
+function updateThreshCalc(th){
+  const t=parseFloat(th)||0.5;
+  const thVal=document.getElementById('th-val');if(!thVal)return;
+  thVal.textContent=`Seuil : ${t.toFixed(1)}`;
+  const total=80000,churnRate=0.15;
+  const fp=Math.round(total*(1-churnRate)*t*.3);
+  const fn=Math.round(total*churnRate*(t-.05));
+  const cfp=fp*50,cfn=fn*50*3;
+  const fmt=n=>n.toLocaleString('fr-FR')+'€';
+  const el=id=>document.getElementById(id);
+  if(el('tc-fp'))el('tc-fp').textContent=fp.toLocaleString('fr-FR');
+  if(el('tc-fn'))el('tc-fn').textContent=fn.toLocaleString('fr-FR');
+  if(el('tc-cfp'))el('tc-cfp').textContent=fmt(cfp);
+  if(el('tc-cfn'))el('tc-cfn').textContent=fmt(cfn);
+  if(el('tc-tot'))el('tc-tot').textContent=fmt(cfp+cfn);
+}
 /* INIT */
 renderNav();navigate('ov');updateGlobal();
-// Initial threshold calc if on m2
-setTimeout(()=>{updateThreshCalc(gw('m2e2th','0.5'));calcROI();},200);
 </script>
 </body>
 </html>

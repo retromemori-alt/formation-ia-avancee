@@ -508,7 +508,7 @@ function wsM2E2(col){
     ${etable('m2e2sc',['Critère','Régression Logistique','Random Forest','Réseau de neurones'],
       [['AUC-ROC','0.74','0.83','0.85'],['F1-Score (seuil 0.5)','','',''],
        ['Latence inférence (ms)','','',''],['Coût mensuel (€)','','',''],
-       ['Explicabilité (1-5)','','',''],['Temps maintenance (j/mois)','','',''],['Score global /30','','',']])}`,col)
+       ['Explicabilité (1-5)','','',''],['Temps maintenance (j/mois)','','',''],['Score global /30','','','']])}`,col)
   +wsec(2,'Analyse SHAP — Random Forest',`
     <p class="whint">Voici les valeurs SHAP du modèle Random Forest. Classez les features par importance et commentez leur impact.</p>
     <div class="chrtc"><canvas id="shap-chart" height="220"></canvas></div>
@@ -547,7 +547,7 @@ function wsM3E1(col){
     ${etable('m3e1ck',['Critère','Fixed-size','Semantic','Hierarchical'],
       [['Taille des chunks','Fixe (ex: 512 tokens)','Variable','Multi-niveaux'],
        ['Avantages','','',''],['Inconvénients','','',''],
-       ['Adapté aux contrats juridiques ?','','',''],['Recommandation','','',']])}
+       ['Adapté aux contrats juridiques ?','','',''],['Recommandation','','','']])}
     <label class="flbl">Stratégie retenue et justification :</label>${ta('m3e1ckj','Pour des contrats juridiques longs, la stratégie hiérarchique est recommandée car...',3)}`,col)
   +wsec(3,'Prompt système avec garde-fous',`
     <p class="whint">Rédigez le prompt système complet. Il doit inclure : rôle, instruction de sourçage, interdictions et format de réponse.</p>
@@ -631,7 +631,7 @@ function wsM4E1(col){
        ['4. Tests intégration','Validation API + charge','k6, pytest',''],
        ['5. Déploiement','Mise en prod progressive','Kubernetes',''],
        ['6. Monitoring','Surveillance post-déploiement','Evidently',''],
-       ['7. Rollback','Retour version précédente si alerte','ArgoCD',']])}`,col)
+       ['7. Rollback','Retour version précédente si alerte','ArgoCD','']])}`,col)
   +wsec(2,'Stratégie de déploiement',`
     <label class="flbl">Stratégie retenue :</label>
     ${radio('m4e1strat',[{v:'bg',l:'Blue-Green',d:'2 environnements identiques, bascule instantanée'},
